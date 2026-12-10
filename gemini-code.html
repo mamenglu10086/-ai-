@@ -1,0 +1,3171 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA AI — Creative Workspace V2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0A0A0B;
+      --bg-card: #141416;
+      --bg-glass: rgba(20, 20, 22, 0.72);
+      --bg-bar: rgba(10, 10, 11, 0.88);
+      --border-subtle: #2E2E33;
+      --border-light: rgba(242, 242, 240, 0.14);
+      --text-primary: #F2F2F0;
+      --text-secondary: #B8B8B4;
+      --text-muted: #7A7A76;
+      --accent-ice: #A8E6FF;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-left: 64px;
+      padding-right: 64px;
+      width: 100%;
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+
+    /* ================= NAVIGATION ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 11, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 2px;
+      border: 1px solid var(--text-secondary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.35px;
+      color: var(--text-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-ghost {
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: 2px;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-primary);
+    }
+
+    .btn-outline-sm {
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 2px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .btn-outline-sm:hover {
+      border-color: var(--text-primary);
+      background-color: rgba(242, 242, 240, 0.05);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      padding: 8px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-actions {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+    }
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    /* ================= HERO SECTION (3D PERSPECTIVE CARD WALL) ================= */
+    .hero {
+      position: relative;
+      min-height: 760px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: #000000;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* 3D 透视舞台容器：放大景深并向中心铺展，减少四周纯黑留白 */
+    .hero-perspective-stage {
+      position: absolute;
+      inset: -40px 0;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      perspective: 1150px;
+      perspective-origin: 75% 48%;
+      overflow: hidden;
+    }
+
+    .hero-wall-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      transform-style: preserve-3d;
+      transform-origin: right center;
+      will-change: transform;
+    }
+
+    .wall-card {
+      position: relative;
+      flex: 0 0 380px;
+      height: 600px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #111114;
+      border: 1.2px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 36px 80px -16px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      cursor: pointer;
+      transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.4s ease;
+      -webkit-box-reflect: below 14px linear-gradient(transparent 68%, rgba(0, 0, 0, 0.26));
+    }
+
+    .wall-card:hover {
+      transform: translateZ(32px) translateY(-8px);
+      border-color: rgba(168, 230, 255, 0.65);
+      box-shadow:
+        0 44px 90px -12px rgba(0, 0, 0, 0.96),
+        0 0 32px rgba(168, 230, 255, 0.24);
+      z-index: 5;
+    }
+
+    .wall-card video,
+    .wall-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .wall-card-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 42%);
+      pointer-events: none;
+    }
+
+    .wall-card-tag {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: rgba(10, 10, 11, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(242, 242, 240, 0.9);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .wall-card:hover .wall-card-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 调柔和的暗角遮罩：让视频墙大面积透出，同时确保左侧标题文字清晰可读 */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.78) 26%, rgba(0, 0, 0, 0.42) 52%, rgba(0, 0, 0, 0.08) 78%, rgba(0, 0, 0, 0.15) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0) 82%, rgba(0, 0, 0, 0.72) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-top: 72px;
+      padding-bottom: 72px;
+      pointer-events: none;
+    }
+
+    .hero-copy-block {
+      max-width: 820px;
+      pointer-events: auto;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 4.8vw, 66px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.038em;
+      color: #F5F5F3;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-desc {
+      font-size: clamp(16px, 1.35vw, 19px);
+      font-weight: 400;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: #C2C2C7;
+      margin-bottom: 36px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .btn-pill-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 28px;
+      border-radius: 9999px;
+      background: #F2F2F0;
+      color: #0A0A0B;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border: 1px solid #F2F2F0;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-pill-white:hover {
+      background: var(--accent-ice);
+      border-color: var(--accent-ice);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px -6px rgba(168, 230, 255, 0.35);
+    }
+
+    .btn-pill-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 9999px;
+      background: rgba(18, 18, 21, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #E6E6E2;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-pill-dark:hover {
+      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(32, 32, 38, 0.92);
+      color: #FFFFFF;
+    }
+
+    .hero-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 44px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #9A9AA0;
+    }
+
+    .hero-stats-row strong {
+      color: #F2F2F0;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title br {
+        display: none;
+      }
+    }
+
+    /* 右下角极简轮播控制胶囊 */
+    .wall-controls {
+      position: absolute;
+      right: 40px;
+      bottom: 24px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(14, 14, 17, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .wall-ctrl-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .wall-ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    .wall-ctrl-status {
+      padding: 0 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 1024px) {
+      .hero {
+        min-height: 680px;
+      }
+      .hero-perspective-stage {
+        perspective: 980px;
+        opacity: 0.85;
+      }
+      .wall-card {
+        flex: 0 0 290px;
+        height: 460px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        min-height: 600px;
+      }
+      .hero-inner {
+        padding-top: 48px;
+        padding-bottom: 64px;
+      }
+      .hero-perspective-stage {
+        opacity: 0.58;
+      }
+      .wall-card {
+        flex: 0 0 220px;
+        height: 360px;
+      }
+      .wall-controls {
+        right: 20px;
+        bottom: 16px;
+      }
+    }
+
+    /* ================= SHARED SECTION STYLES ================= */
+    .section-block {
+      padding-top: 80px;
+      padding-bottom: 80px;
+      background: var(--bg-primary);
+    }
+
+    .section-top-border {
+      border-top: none;
+      padding-top: 24px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 17px;
+      letter-spacing: 1.32px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .h2-title {
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -1.2px;
+      color: var(--text-primary);
+    }
+
+    .h3-title {
+      font-size: clamp(24px, 2.5vw, 32px);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.64px;
+      color: var(--text-primary);
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    /* ================= 02 / COMMERCIAL CASE ================= */
+    .case-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 28px;
+      margin-bottom: 24px;
+    }
+
+    .case-meta-row .eyebrow {
+      min-width: 280px;
+    }
+
+    .case-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .case-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 14 / 9;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .case-media img,
+    .case-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .case-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .case-desc {
+      font-size: 15px;
+      line-height: 1.66;
+      color: var(--text-secondary);
+    }
+
+    .case-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 24px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .metric-val {
+      display: inline-block;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      transform-origin: left center;
+      will-change: transform, color;
+    }
+
+    @keyframes metricCompletePulse {
+      0% {
+        transform: scale(1);
+        color: var(--text-primary);
+      }
+      42% {
+        transform: scale(1.055);
+        color: var(--accent-ice);
+        text-shadow: 0 0 18px rgba(168, 230, 255, 0.45);
+      }
+      100% {
+        transform: scale(1);
+        color: var(--text-primary);
+        text-shadow: none;
+      }
+    }
+
+    .metric-val.is-complete {
+      animation: metricCompletePulse 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .case-metrics.is-visible .metric-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .metric-val.is-complete {
+        animation: none;
+      }
+      .metric-label {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    .case-caption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .case-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    /* ================= 03 / PROMPT GALLERY ================= */
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .gallery-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 880px;
+    }
+
+    .gallery-sub {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .filter-tab {
+      padding: 8px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .filter-tab.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--text-primary);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 488fr 648fr;
+      gap: 16px;
+      min-height: 600px;
+    }
+
+    .bento-right {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .bento-right-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .prompt-card {
+      position: relative;
+      border-radius: 8px;
+      border: 1px solid rgba(242, 242, 240, 0.12);
+      overflow: hidden;
+      background-color: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 292px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .prompt-card:hover {
+      border-color: rgba(242, 242, 240, 0.35);
+    }
+
+    .prompt-card.hidden-card {
+      display: none;
+    }
+
+    .prompt-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .prompt-card:hover .prompt-card-bg {
+      transform: scale(1.03);
+    }
+
+    .prompt-card-top {
+      position: relative;
+      z-index: 2;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-badge {
+      padding: 4px 8px;
+      border-radius: 2px;
+      border: 1px solid var(--border-light);
+      background: rgba(10, 10, 11, 0.72);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #E4E4E1;
+    }
+
+    .prompt-card-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 14px 16px;
+      background: rgba(10, 10, 11, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(242, 242, 240, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .prompt-card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prompt-card-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .prompt-card-title.sm {
+      font-size: 17px;
+    }
+
+    .try-prompt-btn {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      opacity: 0.85;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .try-prompt-btn:hover {
+      opacity: 1;
+      color: var(--accent-ice);
+    }
+
+    .prompt-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #E4E4E1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (max-width: 1024px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .prompt-card.tall {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .bento-right-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ================= 04 / FROM PROMPT TO PRODUCTION ================= */
+    .workflow-section {
+      padding-top: 112px;
+      padding-bottom: 112px;
+      background: var(--bg-primary);
+    }
+
+    .workflow-section .section-top-border {
+      padding-top: 56px;
+    }
+
+    .workflow-centered-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 64px;
+    }
+
+    .workflow-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.4px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .workflow-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(168, 230, 255, 0.12);
+      border: 1px solid rgba(168, 230, 255, 0.38);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent-ice);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .workflow-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-ice);
+    }
+
+    .workflow-main-title {
+      font-size: clamp(34px, 4.2vw, 52px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+    }
+
+    .workflow-sub-title {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 36px;
+    }
+
+    .workflow-pill-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 34px;
+      border-radius: 9999px;
+      background: #F2F2F0;
+      color: #0A0A0B;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border: 1px solid #F2F2F0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .workflow-pill-cta:hover {
+      background: var(--accent-ice);
+      border-color: var(--accent-ice);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -6px rgba(168, 230, 255, 0.35);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .step-card {
+      background: #141416;
+      border: 1px solid #26262B;
+      border-radius: 4px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.32s ease,
+        box-shadow 0.32s ease,
+        background-color 0.32s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-5px);
+      background: #17171B;
+      border-color: rgba(168, 230, 255, 0.55);
+      box-shadow:
+        0 14px 30px -10px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(168, 230, 255, 0.12);
+    }
+
+    .step-top {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .step-card:hover .step-num {
+      color: var(--accent-ice);
+    }
+
+    .step-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #E6E6E2;
+      transition: color 0.3s ease;
+    }
+
+    .step-card:hover .step-title {
+      color: #FFFFFF;
+    }
+
+    .step-desc {
+      font-size: 15px;
+      line-height: 1.66;
+      color: var(--text-secondary);
+    }
+
+    .step-tags {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .step-card:hover .step-tags {
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 900px) {
+      .workflow-section {
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+      .workflow-centered-header {
+        margin-bottom: 48px;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    /* ================= 05 / SEAMLESS HORIZONTAL MARQUEE STORIES ================= */
+    .stories-section {
+      position: relative;
+      padding-top: 80px;
+      padding-bottom: 80px;
+      background-color: #0A0A0B;
+      overflow: hidden;
+    }
+
+    .stories-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .stories-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 10, 11, 0.72) 0%, rgba(10, 10, 11, 0.38) 50%, rgba(10, 10, 11, 0.82) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .stories-section .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .stories-header {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 36px;
+      min-height: 46px;
+    }
+
+    .stories-header .h2-title {
+      text-align: center;
+    }
+
+    .stories-arrows {
+      position: absolute;
+      right: 0;
+      display: flex;
+      gap: 8px;
+    }
+
+    .arrow-sq {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+      border: 1px solid rgba(242, 242, 240, 0.18);
+      background: rgba(10, 10, 11, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .arrow-sq:hover {
+      border-color: var(--accent-ice);
+      background: rgba(10, 10, 11, 0.85);
+    }
+
+    .arrow-sq:active {
+      transform: scale(0.94);
+    }
+
+    /* Full-width Seamless Marquee Viewport with Left & Right Edge Fade-out Mask */
+    .stories-marquee-viewport {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      overflow: hidden;
+      padding: 24px 0 40px;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.32) 3.5%,
+        #000000 10%,
+        #000000 90%,
+        rgba(0, 0, 0, 0.32) 96.5%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.32) 3.5%,
+        #000000 10%,
+        #000000 90%,
+        rgba(0, 0, 0, 0.32) 96.5%,
+        transparent 100%
+      );
+    }
+
+    .stories-marquee-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    .stories-marquee-track {
+      display: flex;
+      align-items: stretch;
+      gap: 24px;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .story-card {
+      flex: 0 0 320px;
+      min-height: 368px;
+      padding: 26px 24px;
+      border-radius: 4px;
+      border: 1px solid rgba(242, 242, 240, 0.15);
+      background: rgba(20, 20, 22, 0.56);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        background-color 0.28s ease,
+        box-shadow 0.32s ease;
+    }
+
+    .story-card:nth-child(4n + 1) {
+      transform: rotate(-3.2deg) translateY(10px);
+    }
+    .story-card:nth-child(4n + 2) {
+      transform: rotate(-1.1deg);
+      background: rgba(27, 27, 30, 0.62);
+    }
+    .story-card:nth-child(4n + 3) {
+      transform: rotate(1.1deg);
+    }
+    .story-card:nth-child(4n + 4) {
+      transform: rotate(3.2deg) translateY(10px);
+    }
+
+    .story-card:hover,
+    .story-card.is-centered {
+      transform: rotate(0deg) translateY(-8px);
+      border-color: rgba(168, 230, 255, 0.58);
+      background: rgba(24, 27, 33, 0.82);
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.68),
+        0 0 30px -6px rgba(168, 230, 255, 0.26);
+      z-index: 5;
+    }
+
+    .story-card .eyebrow {
+      transition: color 0.25s ease;
+    }
+
+    .story-card:hover .eyebrow,
+    .story-card.is-centered .eyebrow {
+      color: var(--accent-ice);
+    }
+
+    .story-quote {
+      font-size: 15px;
+      line-height: 1.66;
+      color: var(--text-primary);
+      margin-top: 20px;
+    }
+
+    .story-footer {
+      padding-top: 20px;
+      border-top: 1px solid rgba(242, 242, 240, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .story-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 2px;
+      border: 1px solid rgba(242, 242, 240, 0.18);
+      background: rgba(10, 10, 11, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .story-card:hover .avatar-box,
+    .story-card.is-centered .avatar-box {
+      border-color: rgba(168, 230, 255, 0.48);
+      color: var(--accent-ice);
+    }
+
+    .author-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .author-role {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .quote-mark {
+      font-size: 32px;
+      line-height: 1;
+      color: var(--text-secondary);
+      opacity: 0.9;
+    }
+
+    .stories-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .story-pill {
+      width: 28px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .story-pill-bar {
+      width: 100%;
+      height: 2px;
+      background: rgba(242, 242, 240, 0.25);
+      border-radius: 1px;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .story-pill:hover .story-pill-bar {
+      background: rgba(242, 242, 240, 0.55);
+    }
+
+    .story-pill.active .story-pill-bar {
+      background: var(--accent-ice);
+      transform: scaleY(1.35);
+    }
+
+    @media (max-width: 640px) {
+      .stories-header {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .stories-arrows {
+        position: static;
+      }
+      .story-card {
+        flex: 0 0 288px;
+        min-height: 344px;
+      }
+      .story-card:nth-child(n) {
+        transform: none;
+      }
+      .story-card:hover,
+      .story-card.is-centered {
+        transform: translateY(-4px);
+      }
+      .stories-marquee-viewport {
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent 0%,
+          #000000 7%,
+          #000000 93%,
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          90deg,
+          transparent 0%,
+          #000000 7%,
+          #000000 93%,
+          transparent 100%
+        );
+      }
+    }
+
+    /* ================= 06 / PRICING ================= */
+    .pricing-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .billing-toggle {
+      display: flex;
+      gap: 24px;
+    }
+
+    .billing-btn {
+      padding: 8px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .billing-btn.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--text-primary);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .plan-card {
+      position: relative;
+      min-height: 496px;
+      padding: 24px;
+      border-radius: 4px;
+      background: rgba(14, 14, 16, 0.72);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      transition:
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.24s ease,
+        border-color 0.24s ease,
+        box-shadow 0.28s ease;
+    }
+
+    .plan-card:not(.popular):hover {
+      transform: translateY(-3px);
+      background: #17171A;
+      border-color: rgba(242, 242, 240, 0.28);
+      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.72);
+    }
+
+    .plan-card.popular {
+      background: #15171A;
+      border-color: rgba(168, 230, 255, 0.45);
+      box-shadow:
+        0 0 28px -4px rgba(168, 230, 255, 0.16),
+        0 0 0 1px rgba(168, 230, 255, 0.12),
+        0 14px 32px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    .plan-card.popular:hover {
+      transform: translateY(-5px);
+      background: #181B20;
+      border-color: rgba(168, 230, 255, 0.82);
+      box-shadow:
+        0 0 42px -2px rgba(168, 230, 255, 0.32),
+        0 0 16px -2px rgba(168, 230, 255, 0.22),
+        0 20px 38px -10px rgba(0, 0, 0, 0.85);
+    }
+
+    .plan-top {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .plan-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .plan-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.32px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      transition: color 0.24s ease;
+    }
+
+    .plan-card:not(.popular):hover .plan-name {
+      color: var(--text-secondary);
+    }
+
+    .plan-card.popular .plan-name {
+      color: var(--accent-ice);
+    }
+
+    .popular-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-ice);
+      letter-spacing: 0.04em;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      padding-top: 8px;
+    }
+
+    .price-amount {
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 48px;
+      color: var(--text-primary);
+    }
+
+    .price-period {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .plan-tagline {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .plan-features {
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      transition: border-color 0.24s ease;
+    }
+
+    .plan-card.popular .plan-features {
+      border-top-color: rgba(168, 230, 255, 0.16);
+    }
+
+    .plan-cta {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 2px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition:
+        color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.24s ease,
+        transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .plan-cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--accent-ice);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .plan-cta .cta-label,
+    .plan-cta .cta-arrow {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .plan-cta .cta-arrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .plan-cta:hover,
+    .plan-cta:focus-visible {
+      color: #0A0A0B;
+      border-color: var(--accent-ice);
+    }
+
+    .plan-cta:hover::before,
+    .plan-cta:focus-visible::before {
+      transform: scaleX(1);
+    }
+
+    .plan-cta:hover .cta-arrow {
+      transform: translateX(3px);
+    }
+
+    .plan-cta:active {
+      transform: scale(0.97);
+      color: #0A0A0B;
+      border-color: var(--accent-ice);
+    }
+
+    .plan-cta:active::before {
+      transform: scaleX(1);
+    }
+
+    .plan-card.popular .plan-cta {
+      border-color: rgba(168, 230, 255, 0.55);
+    }
+
+    @media (max-width: 1100px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ================= 07 / FAQS ================= */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 224px 1fr;
+      gap: 64px;
+    }
+
+    .faq-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .faq-item:first-child {
+      padding-top: 0;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--text-primary);
+    }
+
+    .faq-item:first-child .faq-question {
+      padding-top: 0;
+    }
+
+    .faq-icon {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--text-muted);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      color: var(--text-primary);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding-bottom 0.3s ease;
+      font-size: 15px;
+      line-height: 1.66;
+      color: var(--text-secondary);
+      max-width: 688px;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 240px;
+      padding-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    /* ================= 08 / ECOSYSTEM & FOOTER ================= */
+    .studios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      padding-bottom: 48px;
+    }
+
+    .studio-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .studio-top {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .studio-img {
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      border-radius: 4px;
+      object-fit: cover;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: block;
+    }
+
+    .studio-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .studio-desc {
+      font-size: 15px;
+      line-height: 1.66;
+      color: var(--text-secondary);
+    }
+
+    .studio-link {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: color 0.2s;
+    }
+
+    .studio-link:hover {
+      color: var(--accent-ice);
+    }
+
+    .footer-bar {
+      padding-top: 32px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 2px;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .footer-brand {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .footer-sep {
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 900px) {
+      .studios-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+
+    /* ================= INTERACTIVE MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 10, 11, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .modal-prompt-box {
+      padding: 14px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-ice);
+      line-height: 1.6;
+    }
+
+    .btn-primary-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 2px;
+      border: 1px solid var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: rgba(242, 242, 240, 0.04);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary-outline:hover {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="#" class="brand">
+          <div class="brand-icon">N</div>
+          <span class="brand-name">NOVA AI</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#studios">Image</a>
+          <a href="#studios">Video</a>
+          <a href="#studios">Edit</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#showcase">Showcase</a>
+        </nav>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-ghost" onclick="openModal('Sign in to NOVA AI', 'Enter your workspace credentials to access your saved seeds, LoRAs, and 4K render queue.')">Log in</button>
+        <button class="btn-outline-sm" onclick="openModal('Create Free Account', 'Claim 50 free generation credits immediately. No credit card required.')">Sign up free</button>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">MENU</button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#studios">Image</a>
+      <a href="#studios">Video</a>
+      <a href="#studios">Edit</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#showcase">Showcase</a>
+      <div style="display:flex; gap:12px; padding-top:8px; border-top:1px solid var(--border-subtle);">
+        <button class="btn-ghost" onclick="openModal('Sign in to NOVA AI', 'Enter your workspace credentials.')">Log in</button>
+        <button class="btn-outline-sm" onclick="openModal('Create Free Account', 'Claim 50 free credits on sign up.')">Sign up free</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 01 / HERO SECTION (3D PERSPECTIVE CARD WALL) ================= -->
+  <section class="hero" id="heroSection">
+    <!-- 3D 透视卡片墙背景容器 -->
+    <div class="hero-perspective-stage" id="heroPerspectiveStage">
+      <div class="hero-wall-track" id="heroWallTrack"></div>
+    </div>
+
+    <div class="hero-scrim"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy-block">
+        <h1 class="hero-title">Images, video and edits,<br>one model does it all.</h1>
+        <p class="hero-desc">High-converting creative assets, without a shoot day.</p>
+
+        <div class="hero-cta-group">
+          <button class="btn-pill-white" onclick="openModal('Start Generating Free', 'Your 50 free credits are ready. Type any prompt or upload a reference image in NOVA Studio V2.0.')">
+            <span>Start Generating Free</span>
+            <span>→</span>
+          </button>
+          <a href="#showcase" class="btn-pill-dark">
+            <span>Explore Showcase</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="hero-stats-row">
+          <span><strong>100M+</strong> Assets Rendered</span>
+          <span><strong>4K HDR</strong> 60fps Native</span>
+          <span><strong>&lt;0.8s</strong> Latency</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右下角手动切换控制条 -->
+    <div class="wall-controls">
+      <button class="wall-ctrl-btn" id="wallPrevBtn" aria-label="Previous card">←</button>
+      <span class="wall-ctrl-status" id="wallStatusText">3D WALL · AUTO</span>
+      <button class="wall-ctrl-btn" id="wallNextBtn" aria-label="Next card">→</button>
+    </div>
+  </section>
+
+  <!-- ================= 02 / COMMERCIAL CASE ================= -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-top-border">
+        <div class="case-meta-row">
+          <span class="eyebrow">02 / COMMERCIAL CASE</span>
+          <span class="case-tag">NOVA 2.0</span>
+          <span class="case-tag">16:9 & 9:16</span>
+          <span class="case-tag">Commercial License</span>
+          <span class="case-tag">4K Export</span>
+        </div>
+
+        <div class="case-grid">
+          <div class="case-media">
+            <video
+              id="commercialVideo"
+              src="./assets/video_4.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+            ></video>
+            <button
+              type="button"
+              onclick="const v = document.getElementById('commercialVideo'); v.muted = !v.muted; this.textContent = v.muted ? 'SOUND: OFF' : 'SOUND: ON';"
+              style="position: absolute; right: 12px; bottom: 12px; z-index: 2; padding: 6px 10px; border-radius: 2px; border: 1px solid rgba(242,242,240,0.2); background: rgba(10,10,11,0.75); backdrop-filter: blur(8px); font-family: var(--font-mono); font-size: 11px; color: #F2F2F0;"
+            >
+              SOUND: OFF
+            </button>
+          </div>
+
+          <div class="case-content">
+            <h3 class="h3-title">Ad concepts without a shoot day · DTC Brand Summer Launch</h3>
+            <p class="case-desc">Generated 30 high-converting video variations and 12 hero product visuals from a single 3D CAD bottle render in under two hours.</p>
+
+            <div class="case-metrics" id="caseMetrics">
+              <div>
+                <div class="metric-val" data-target="82" data-suffix="%" data-decimals="0">82%</div>
+                <div class="metric-label">Budget Reduction</div>
+              </div>
+              <div>
+                <div class="metric-val" data-target="45" data-suffix="s" data-decimals="0">45s</div>
+                <div class="metric-label">Avg Render Time</div>
+              </div>
+              <div>
+                <div class="metric-val" data-target="4.2" data-suffix="x" data-decimals="1">4.2x</div>
+                <div class="metric-label">Tested ROAS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-caption">DTC Sunscreen Campaign</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 / SELECTED POSSIBILITIES (PROMPT GALLERY) ================= -->
+  <section class="section-block" id="showcase">
+    <div class="container">
+      <div>
+        <div class="gallery-header">
+          <div class="gallery-header-left">
+            <span class="eyebrow">03 / SELECTED POSSIBILITIES</span>
+            <h2 class="h2-title">What creators are making with <span class="nowrap">NOVA AI</span></h2>
+            <p class="gallery-sub">Real community prompts, generated with NOVA 2.0.</p>
+          </div>
+
+          <div class="filter-tabs" role="tablist">
+            <button class="filter-tab active" data-filter="all">All (6)</button>
+            <button class="filter-tab" data-filter="video">Video (3)</button>
+            <button class="filter-tab" data-filter="image">Image (3)</button>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <article class="prompt-card tall" data-category="video">
+            <video
+              class="prompt-card-bg"
+              src="./assets/video_5.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+            ></video>
+            <div class="prompt-card-top">
+              <span class="pill-badge">CINEMATIC</span>
+              <span class="pill-badge">16:9 · 60fps</span>
+            </div>
+            <div class="prompt-card-bottom">
+              <div class="prompt-card-title-row">
+                <h4 class="prompt-card-title">Cinematic Horizon Shot</h4>
+                <button class="try-prompt-btn" onclick="openPromptModal('Cinematic Horizon Shot', 'Anamorphic 2.39:1 widescreen view of desert dunes at sunset, floating gold particles --motion 6')">Try prompt ↗</button>
+              </div>
+              <p class="prompt-text">"Anamorphic 2.39:1 widescreen view of desert dunes at sunset, floating gold particles --motion 6"</p>
+            </div>
+          </article>
+
+          <div class="bento-right">
+            <article class="prompt-card" data-category="video">
+              <video
+                class="prompt-card-bg"
+                src="./assets/video_6.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+              ></video>
+              <div class="prompt-card-top">
+                <span class="pill-badge">REEL / TIKTOK</span>
+                <span class="pill-badge">9:16 · Mobile Hook</span>
+              </div>
+              <div class="prompt-card-bottom">
+                <div class="prompt-card-title-row">
+                  <h4 class="prompt-card-title">Short Video Reels</h4>
+                  <button class="try-prompt-btn" onclick="openPromptModal('Short Video Reels', 'Wet asphalt reflecting holographic neon signs, camera dollying through rainy alleyway --fps 60')">Try prompt ↗</button>
+                </div>
+                <p class="prompt-text">"Wet asphalt reflecting holographic neon signs, camera dollying through rainy alleyway --fps 60"</p>
+              </div>
+            </article>
+
+            <div class="bento-right-bottom">
+              <article class="prompt-card" data-category="image">
+                <video
+                  class="prompt-card-bg"
+                  src="./assets/video_7.mp4"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                ></video>
+                <div class="prompt-card-top">
+                  <span class="pill-badge">PRODUCT</span>
+                  <span class="pill-badge">1:1 · Print 300dpi</span>
+                </div>
+                <div class="prompt-card-bottom">
+                  <div class="prompt-card-title-row">
+                    <h4 class="prompt-card-title sm">Product Visuals</h4>
+                    <button class="try-prompt-btn" onclick="openPromptModal('Product Visuals', 'Matte ceramic bottle on porous travertine stone, overcast window softbox light, clean shadow --ar 1:1')">Try prompt ↗</button>
+                  </div>
+                  <p class="prompt-text">"Matte ceramic bottle on porous travertine stone, overcast window… softbox light, clean shadow --ar</p>
+                </div>
+              </article>
+
+              <article class="prompt-card" data-category="image">
+                <video
+                  class="prompt-card-bg"
+                  src="./assets/video_8.mp4"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                ></video>
+                <div class="prompt-card-top">
+                  <span class="pill-badge">EDITORIAL</span>
+                  <span class="pill-badge">4:5 · 8K Upscale</span>
+                </div>
+                <div class="prompt-card-bottom">
+                  <div class="prompt-card-title-row">
+                    <h4 class="prompt-card-title sm">Brand Storytelling</h4>
+                    <button class="try-prompt-btn" onclick="openPromptModal('Brand Storytelling', 'Cyber techwear model in reflective trench, ultraviolet rim lighting, urban contrast editorial look --ar 4:5')">Try prompt ↗</button>
+                  </div>
+                  <p class="prompt-text">"Cyber techwear model in reflective trench, ultraviolet rim lighting,… urban contrast editorial look"</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 / FROM PROMPT TO PRODUCTION ================= -->
+  <section class="workflow-section" id="workflowSection">
+    <div class="container">
+      <div>
+        <div class="workflow-centered-header">
+          <span class="workflow-eyebrow">04 / FROM PROMPT TO PRODUCTION</span>
+
+          <div class="workflow-pill-badge">
+            <span class="workflow-pill-dot"></span>
+            <span>NOVA 2.0</span>
+          </div>
+
+          <h2 class="workflow-main-title">Try NOVA AI free — First generation is on us.</h2>
+
+          <p class="workflow-sub-title">No credit card, no crew, no complex setup required.</p>
+
+          <button class="workflow-pill-cta" onclick="openModal('NOVA 2.0 Quick Start', '50 free credits unlocked. Drop a prompt, CAD file, or reference frame to begin.')">
+            <span>Generate free</span>
+            <svg width="16" height="16" viewBox="0 0 15 14" fill="none">
+              <path d="M3.74333 10.5L2.92667 9.68333L8.52667 4.08333H3.51V2.91667H10.51V9.91667H9.34333V4.9L3.74333 10.5Z" fill="#0A0A0B"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <h4 class="step-title">Add your input</h4>
+              <p class="step-desc">Enter prompts or upload reference images. Seamlessly supports Text-to-Image, Text-to-Video, and Image-to-Video seed initialization.</p>
+            </div>
+            <div class="step-tags">PROMPT · PNG · JPG · CAD</div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <h4 class="step-title">Customize</h4>
+              <p class="step-desc">Select aspect ratios (16:9, 9:16, 1:1), 6-axis camera movement, style & physical lighting consistency parameters.</p>
+            </div>
+            <div class="step-tags">PAN · TILT · ZOOM · SEED LOCK</div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <h4 class="step-title">Export</h4>
+              <p class="step-desc">Upscale directly to 4K, fine-tune specific regions with inpainting, or transfer straight into NOVA Video & Edit Studios.</p>
+            </div>
+            <div class="step-tags">4K PRORES · H.265 · WEBM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 / CLIENT STORIES (SEAMLESS HORIZONTAL MARQUEE) ================= -->
+  <section class="stories-section" id="storiesSection">
+    <video
+      class="stories-bg-video"
+      src="./assets/video_9.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+    ></video>
+    <div class="stories-bg-scrim"></div>
+
+    <div class="container">
+      <div>
+        <div class="stories-header">
+          <h2 class="h2-title">Our clients share their stories</h2>
+          <div class="stories-arrows">
+            <button class="arrow-sq" id="storyPrevBtn" aria-label="Previous story">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M5.86875 9.75L10.0688 13.95L9 15L3 9L9 3L10.0688 4.05L5.86875 8.25H15V9.75H5.86875Z" fill="#B8B8B4"/>
+              </svg>
+            </button>
+            <button class="arrow-sq" id="storyNextBtn" aria-label="Next story">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M12.1313 9.75H3V8.25H12.1313L7.93125 4.05L9 3L15 9L9 15L7.93125 13.95L12.1313 9.75Z" fill="#B8B8B4"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-bleed Seamless Marquee Viewport with Left/Right Fade Mask -->
+    <div class="stories-marquee-viewport" id="storiesMarqueeViewport">
+      <div class="stories-marquee-track" id="storiesMarqueeTrack">
+        <div class="story-card" data-story-index="0">
+          <div>
+            <span class="eyebrow">STORIES</span>
+            <p class="story-quote">"NOVA AI was our lifeline. Their team and models transformed our high-complexity video asset pipeline into a single afternoon workflow."</p>
+          </div>
+          <div class="story-footer">
+            <div class="story-author">
+              <div class="avatar-box">EH</div>
+              <div>
+                <div class="author-name">Esther Howard</div>
+                <div class="author-role">Customer</div>
+              </div>
+            </div>
+            <span class="quote-mark">”</span>
+          </div>
+        </div>
+
+        <div class="story-card" data-story-index="1">
+          <div>
+            <span class="eyebrow">STORIES</span>
+            <p class="story-quote">"When launch deadlines hit, NOVA AI generated 40 photo-real ad cuts in under two hours. Clean reflections, zero artifacting. Forever grateful."</p>
+          </div>
+          <div class="story-footer">
+            <div class="story-author">
+              <div class="avatar-box">LA</div>
+              <div>
+                <div class="author-name">Leslie Alexander</div>
+                <div class="author-role">Creator</div>
+              </div>
+            </div>
+            <span class="quote-mark">”</span>
+          </div>
+        </div>
+
+        <div class="story-card" data-story-index="2">
+          <div>
+            <span class="eyebrow">STORIES</span>
+            <p class="story-quote">"I never thought our design studio could replace physical camera shoots with synthetic renders so seamlessly. Camera controls feel like a real gimbal."</p>
+          </div>
+          <div class="story-footer">
+            <div class="story-author">
+              <div class="avatar-box">AF</div>
+              <div>
+                <div class="author-name">Albert Flores</div>
+                <div class="author-role">Customer</div>
+              </div>
+            </div>
+            <span class="quote-mark">”</span>
+          </div>
+        </div>
+
+        <div class="story-card" data-story-index="3">
+          <div>
+            <span class="eyebrow">STORIES</span>
+            <p class="story-quote">"NOVA 2.0 is the gold standard! They handle major multimodal consistency with prompt adherence unlike anything else in production."</p>
+          </div>
+          <div class="story-footer">
+            <div class="story-author">
+              <div class="avatar-box">LK</div>
+              <div>
+                <div class="author-name">Leonardo Kiwi</div>
+                <div class="author-role">Customer</div>
+              </div>
+            </div>
+            <span class="quote-mark">”</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stories-dots" id="storiesDots">
+        <button class="story-pill active" data-dot="0" aria-label="Story 1"><span class="story-pill-bar"></span></button>
+        <button class="story-pill" data-dot="1" aria-label="Story 2"><span class="story-pill-bar"></span></button>
+        <button class="story-pill" data-dot="2" aria-label="Story 3"><span class="story-pill-bar"></span></button>
+        <button class="story-pill" data-dot="3" aria-label="Story 4"><span class="story-pill-bar"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 / PLANS & ACCESS ================= -->
+  <section class="section-block" id="pricing">
+    <div class="container">
+      <div class="section-top-border">
+        <div class="pricing-header">
+          <div class="gallery-header-left">
+            <span class="eyebrow">06 / PLANS & ACCESS</span>
+            <h2 class="h2-title">Flexible plans for creators & teams</h2>
+          </div>
+
+          <div class="billing-toggle">
+            <button class="billing-btn active" id="monthlyBtn">Monthly</button>
+            <button class="billing-btn" id="annualBtn">Annual (20% off)</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <div class="plan-top">
+              <span class="plan-name">FREE</span>
+              <div class="price-row">
+                <span class="price-amount" data-monthly="$0" data-annual="$0">$0</span>
+                <span class="price-period">/mo</span>
+              </div>
+              <p class="plan-tagline">For hobby exploration.</p>
+              <div class="plan-features">
+                <div>✓ 50 credits on start</div>
+                <div>✓ Standard queue</div>
+                <div>✓ 720p previews</div>
+                <div>✕ Non-commercial</div>
+              </div>
+            </div>
+            <button class="plan-cta" onclick="openModal('Start Free Plan', '50 free starter credits will be added to your account immediately.')">
+              <span class="cta-label">Start Free</span>
+              <span class="cta-arrow">→</span>
+            </button>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-top">
+              <span class="plan-name">BASIC</span>
+              <div class="price-row">
+                <span class="price-amount" data-monthly="$19" data-annual="$15">$19</span>
+                <span class="price-period">/mo</span>
+              </div>
+              <p class="plan-tagline">Essential toolkit for creators.</p>
+              <div class="plan-features">
+                <div>✓ 3,000 monthly credits</div>
+                <div>✓ Priority queue</div>
+                <div>✓ 1080p full HD export</div>
+                <div>✓ Commercial rights</div>
+              </div>
+            </div>
+            <button class="plan-cta" onclick="openModal('Choose Basic Plan', 'Includes 3,000 monthly credits, 1080p Full HD exports, and full commercial usage rights.')">
+              <span class="cta-label">Choose Basic</span>
+              <span class="cta-arrow">→</span>
+            </button>
+          </div>
+
+          <div class="plan-card popular">
+            <div class="plan-top">
+              <div class="plan-badge-row">
+                <span class="plan-name">PRO</span>
+                <span class="popular-tag">MOST POPULAR</span>
+              </div>
+              <div class="price-row">
+                <span class="price-amount" data-monthly="$49" data-annual="$39">$49</span>
+                <span class="price-period">/mo</span>
+              </div>
+              <p class="plan-tagline">Production powerhouse.</p>
+              <div class="plan-features">
+                <div>✓ 8,000 monthly credits</div>
+                <div>✓ Dedicated GPU cluster</div>
+                <div>✓ Native 4K export</div>
+                <div>✓ 3 concurrent jobs</div>
+                <div>✓ Full commercial license</div>
+              </div>
+            </div>
+            <button class="plan-cta" onclick="openModal('Start Pro Plan', 'Unlock 8,000 monthly credits, dedicated GPU priority, and native 4K ProRes/H.265 exports.')">
+              <span class="cta-label">Start Pro</span>
+              <span class="cta-arrow">→</span>
+            </button>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-top">
+              <span class="plan-name">ULTIMATE</span>
+              <div class="price-row">
+                <span class="price-amount" data-monthly="$129" data-annual="$103">$129</span>
+                <span class="price-period">/mo</span>
+              </div>
+              <p class="plan-tagline">Scale capacity for studios.</p>
+              <div class="plan-features">
+                <div>✓ 16,000 turbo credits</div>
+                <div>✓ 8 concurrent tasks</div>
+                <div>✓ Direct REST API access</div>
+                <div>✓ Multi-seat collaboration</div>
+                <div>✓ 24/7 dedicated support</div>
+              </div>
+            </div>
+            <button class="plan-cta" onclick="openModal('Get Ultimate Studio Plan', '16,000 turbo credits, REST API keys, and multi-seat team workspace access.')">
+              <span class="cta-label">Get Ultimate</span>
+              <span class="cta-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 07 / FAQS ================= -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-top-border">
+        <div class="faq-layout">
+          <div class="faq-left">
+            <span class="eyebrow">07 / KNOWLEDGE BASE</span>
+            <h2 class="h2-title">FAQs</h2>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button class="faq-question">
+                <span>What is NOVA AI, and how does it differ from Midjourney or Runway?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                NOVA AI integrates generative image synthesis, video rendering, and timeline-based smart editing into one cohesive ecosystem. Instead of exporting assets from one standalone tool to another, your text prompts, reference images, and video sequences remain synchronized across studios.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>Is NOVA AI free to use, and how does credit pricing work?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                Yes—every new account starts with 50 free credits with no credit card required. Standard image generations consume 1 credit, while 60fps 4K video renders consume between 8 and 15 credits depending on duration and camera motion complexity.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>How do the image and video generation models compare on quality benchmarks?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                NOVA 2.0 currently holds the #1 Elo ranking in physical lighting coherence, temporal motion stability, and multi-subject prompt adherence across blind human preference evaluations.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>Can I do Image-to-Video and upload reference images for character consistency?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                Absolutely. With Expressive Personas and ID Lock, you can pin up to 4 character or product reference sheets so facial geometry, wardrobe textures, and brand packaging remain locked across every camera angle.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">
+                <span>Do I need professional video editing or graphic design experience?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                No prior NLE or 3D experience is needed. Natural language prompts combined with one-click camera presets (Pan, Tilt, Dolly, Zoom) allow solo creators and marketers to produce studio-grade commercials in minutes.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 08 / ECOSYSTEM & FOOTER ================= -->
+  <footer class="section-block" id="studios" style="padding-bottom: 48px;">
+    <div class="container">
+      <div class="section-top-border">
+        <div class="studios-grid">
+          <div class="studio-card">
+            <div class="studio-top">
+              <video
+                class="studio-img"
+                src="./assets/video_10.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+              ></video>
+              <h4 class="studio-title">Image Studio</h4>
+              <p class="studio-desc">Infinite prompt canvas, layer blending, brush inpainting, multi-LoRA switching, and 8K commercial upscaling.</p>
+            </div>
+            <a href="#heroSection" class="studio-link" onclick="openModal('Image Studio V2.0', 'Launching Infinite Prompt Canvas & 8K Upscaler...')">
+              <span>Open Image Studio</span>
+              <svg width="19" height="14" viewBox="0 0 19 14" fill="none">
+                <path d="M13.4354 7.58333H6.33333V6.41667H13.4354L10.1687 3.15L11 2.33333L15.6667 7L11 11.6667L10.1687 10.85L13.4354 7.58333Z" fill="#B8B8B4"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="studio-card">
+            <div class="studio-top">
+              <video
+                class="studio-img"
+                src="./assets/video_11.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+              ></video>
+              <h4 class="studio-title">Video Studio</h4>
+              <p class="studio-desc">Multi-shot timeline editor, 6-axis camera motion keyframes, audio-driven lip synchronization, and 60fps smoothing.</p>
+            </div>
+            <a href="#heroSection" class="studio-link" onclick="openModal('Video Studio V2.0', 'Launching Multi-Shot Timeline & 6-Axis Camera Keyframe Engine...')">
+              <span>Open Video Studio</span>
+              <svg width="19" height="14" viewBox="0 0 19 14" fill="none">
+                <path d="M13.4354 7.58333H6.33333V6.41667H13.4354L10.1687 3.15L11 2.33333L15.6667 7L11 11.6667L10.1687 10.85L13.4354 7.58333Z" fill="#B8B8B4"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="studio-card">
+            <div class="studio-top">
+              <video
+                class="studio-img"
+                src="./assets/video_12.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+              ></video>
+              <h4 class="studio-title">Edit Studio</h4>
+              <p class="studio-desc">Smart unwanted object removal, automated social reframing for TikTok/Reels, background grading, and sound stems.</p>
+            </div>
+            <a href="#heroSection" class="studio-link" onclick="openModal('Edit Studio V2.0', 'Launching Smart Object Removal & Auto-Reframe Workspace...')">
+              <span>Open Edit Studio</span>
+              <svg width="19" height="14" viewBox="0 0 19 14" fill="none">
+                <path d="M13.4354 7.58333H6.33333V6.41667H13.4354L10.1687 3.15L11 2.33333L15.6667 7L11 11.6667L10.1687 10.85L13.4354 7.58333Z" fill="#B8B8B4"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bar">
+          <div class="footer-left">
+            <div class="footer-logo-box">N</div>
+            <span class="footer-brand">NOVA AI</span>
+            <span class="footer-sep">|</span>
+            <span class="footer-copy">© 2026 Nova Artificial Intelligence Labs.</span>
+          </div>
+
+          <div class="footer-links">
+            <a href="#terms" onclick="openModal('Terms of Service', 'All paid plans include full commercial ownership and worldwide distribution rights for generated assets.')">Terms</a>
+            <a href="#privacy" onclick="openModal('Privacy Policy', 'Your uploaded CAD files, reference portraits, and private prompts are encrypted and never used to train public models.')">Privacy</a>
+            <a href="#docs" onclick="openModal('API & Prompt Documentation', 'Explore REST API endpoints, seed locking parameters, and 6-axis camera motion syntax.')">Docs</a>
+            <a href="#status" onclick="openModal('System Status: All Operational', 'GPU Clusters: 99.98% Uptime · Avg 4K Render Latency: 42s')">Status</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= INTERACTIVE PREVIEW MODAL ================= -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">NOVA AI Workspace</h3>
+        <button class="btn-outline-sm" id="closeModalBtn">ESC / CLOSE</button>
+      </div>
+      <p class="case-desc" id="modalBody"></p>
+      <div class="modal-prompt-box" id="modalPromptBox" style="display:none;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:8px;">
+        <button class="btn-outline-sm" id="copyPromptBtn" style="display:none;">Copy Prompt</button>
+        <button class="btn-primary-outline" onclick="closeModal()">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Mobile Navigation Drawer
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+    });
+
+    // 2. Hero 3D Perspective Card Wall (支持自由混排图片与视频，连续缓慢整体平滑滑动)
+    const HERO_WALL_ITEMS = [
+      { type: 'video', src: './assets/video_1.mp4', label: '01 · PORTRAIT STUDIO' },
+      { type: 'video', src: './assets/video_2.mp4', label: '02 · ABSTRACT FLORA' },
+      { type: 'video', src: './assets/video_3.mp4', label: '03 · NEURAL PERSONA' },
+      { type: 'video', src: './assets/video_5.mp4', label: '04 · SCI-FI HORIZON' },
+      { type: 'video', src: './assets/video_6.mp4', label: '05 · URBAN MOTION' },
+      { type: 'video', src: './assets/video_13.mp4', label: '06 · CYBER EMPRESS' }
+    ];
+
+    (function initHeroPerspectiveWall() {
+      const stage = document.getElementById('heroPerspectiveStage');
+      const track = document.getElementById('heroWallTrack');
+      const statusText = document.getElementById('wallStatusText');
+      const prevBtn = document.getElementById('wallPrevBtn');
+      const nextBtn = document.getElementById('wallNextBtn');
+      if (!stage || !track || HERO_WALL_ITEMS.length === 0) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const GAP = 24; 
+
+      function createCardElement(item) {
+        const card = document.createElement('div');
+        card.className = 'wall-card';
+
+        if (item.type === 'video') {
+          const video = document.createElement('video');
+          video.src = item.src;
+          video.autoplay = true;
+          video.muted = true;
+          video.loop = true;
+          video.playsInline = true;
+          card.appendChild(video);
+        } else {
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.label || 'NOVA AI Showcase';
+          img.loading = 'eager';
+          card.appendChild(img);
+        }
+
+        const sheen = document.createElement('div');
+        sheen.className = 'wall-card-sheen';
+        card.appendChild(sheen);
+
+        if (item.label) {
+          const tag = document.createElement('span');
+          tag.className = 'wall-card-tag';
+          tag.textContent = item.label;
+          card.appendChild(tag);
+        }
+
+        card.addEventListener('click', () => {
+          openModal(
+            item.label || 'NOVA 2.0 Showcase Asset',
+            `Generated with NOVA 2.0 (${item.type.toUpperCase()}). Source: ${item.src}`
+          );
+        });
+
+        return card;
+      }
+
+      // 渲染双倍列表，保证右侧永远有充足缓冲区，滑动过程中绝不露空
+      const renderItems = [...HERO_WALL_ITEMS, ...HERO_WALL_ITEMS];
+      track.innerHTML = '';
+      renderItems.forEach(item => {
+        track.appendChild(createCardElement(item));
+      });
+
+      let offsetPx = 0;          // 连续平滑位移（px）
+      let currentSpeed = 0;      // 当前实际滑动速度（px/s）
+      const BASE_SPEED = 26;     // 缓慢匀速巡航速度
+      let isHovered = false;
+      let manualBoost = 0;       // 点击左右按钮时的平滑惯性推进量
+
+      function getStepWidth() {
+        const first = track.firstElementChild;
+        return first ? first.offsetWidth + GAP : 404;
+      }
+
+      function applyTrackTransform() {
+        track.style.transform = `translate3d(${260 - offsetPx}px, 0, 0) rotateY(-22deg) rotateZ(0.3deg)`;
+      }
+
+      // 悬停平滑减速暂停
+      stage.addEventListener('mouseenter', () => {
+        isHovered = true;
+        if (statusText) statusText.textContent = '3D WALL · PAUSED';
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        isHovered = false;
+        if (statusText) statusText.textContent = '3D WALL · AUTO';
+      });
+
+      // 手动点击左右按钮：平滑过渡推进/回退一张卡片
+      nextBtn?.addEventListener('click', () => {
+        manualBoost += getStepWidth();
+      });
+
+      prevBtn?.addEventListener('click', () => {
+        manualBoost -= getStepWidth();
+      });
+
+      let lastTime = performance.now();
+      function tick(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        const stepW = getStepWidth();
+
+        if (!prefersReducedMotion && !document.hidden) {
+          const targetSpeed = isHovered ? 0 : BASE_SPEED;
+          currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 4.5);
+
+          const boostStep = manualBoost * Math.min(1, dt * 5.5);
+          manualBoost -= boostStep;
+
+          offsetPx += currentSpeed * dt + boostStep;
+
+          while (offsetPx >= stepW) {
+            offsetPx -= stepW;
+            const firstCard = track.firstElementChild;
+            if (firstCard) track.appendChild(firstCard);
+          }
+
+          while (offsetPx < 0) {
+            offsetPx += stepW;
+            const lastCard = track.lastElementChild;
+            if (lastCard) track.insertBefore(lastCard, track.firstElementChild);
+          }
+
+          applyTrackTransform();
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      applyTrackTransform();
+      requestAnimationFrame(tick);
+    })();
+
+    // 2.8 Commercial Case Metrics Count-Up Animation (Runs once on scroll, respects reduced motion)
+    (function initCaseMetricsAnimation() {
+      const metricsContainer = document.getElementById('caseMetrics');
+      if (!metricsContainer) return;
+
+      const metricEls = metricsContainer.querySelectorAll('.metric-val');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let hasPlayed = false;
+
+      function formatValue(val, decimals, suffix) {
+        return `${val.toFixed(decimals)}${suffix}`;
+      }
+
+      function renderFinalImmediately() {
+        metricEls.forEach(el => {
+          const target = parseFloat(el.dataset.target);
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          const suffix = el.dataset.suffix || '';
+          el.textContent = formatValue(target, decimals, suffix);
+        });
+        metricsContainer.classList.add('is-visible');
+      }
+
+      if (prefersReducedMotion) {
+        renderFinalImmediately();
+        return;
+      }
+
+      metricEls.forEach(el => {
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const suffix = el.dataset.suffix || '';
+        el.textContent = formatValue(0, decimals, suffix);
+      });
+
+      function playCountUp() {
+        if (hasPlayed) return;
+        hasPlayed = true;
+
+        metricsContainer.classList.add('is-visible');
+        const duration = 1500;
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+
+          metricEls.forEach(el => {
+            const target = parseFloat(el.dataset.target);
+            const decimals = parseInt(el.dataset.decimals || '0', 10);
+            const suffix = el.dataset.suffix || '';
+            const current = target * eased;
+            el.textContent = formatValue(current, decimals, suffix);
+          });
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            metricEls.forEach(el => {
+              const target = parseFloat(el.dataset.target);
+              const decimals = parseInt(el.dataset.decimals || '0', 10);
+              const suffix = el.dataset.suffix || '';
+              el.textContent = formatValue(target, decimals, suffix);
+              el.classList.add('is-complete');
+            });
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !hasPlayed) {
+              playCountUp();
+              observer.disconnect();
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+
+      observer.observe(metricsContainer);
+    })();
+
+    // 3. Prompt Gallery Filter Tabs
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const promptCards = document.querySelectorAll('.prompt-card');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        promptCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden-card');
+          } else {
+            card.classList.add('hidden-card');
+          }
+        });
+      });
+    });
+
+    // 4. Client Stories Seamless Horizontal Marquee (Hover Pause + Click Center + Touch Swipe + Reduced Motion)
+    (function initStoriesMarquee() {
+      const section = document.getElementById('storiesSection');
+      const viewport = document.getElementById('storiesMarqueeViewport');
+      const track = document.getElementById('storiesMarqueeTrack');
+      const dotBtns = document.querySelectorAll('#storiesDots .story-pill');
+      const prevBtn = document.getElementById('storyPrevBtn');
+      const nextBtn = document.getElementById('storyNextBtn');
+      if (!viewport || !track) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const originalCards = Array.from(track.children);
+      const totalUnique = originalCards.length;
+
+      for (let setIdx = 0; setIdx < 2; setIdx++) {
+        originalCards.forEach(card => {
+          const clone = card.cloneNode(true);
+          track.appendChild(clone);
+        });
+      }
+
+      const allCards = Array.from(track.children);
+      let singleSetWidth = 0;
+      let offset = 0;
+      let currentSpeed = 0;
+      const BASE_SPEED = 40;
+      let isInView = false;
+      let isCardHovered = false;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartOffset = 0;
+      let dragMovedDistance = 0;
+      let isTweening = false;
+      let centeredLockUntil = 0;
+      let activeDotIndex = 0;
+
+      function measureTrack() {
+        if (allCards.length > totalUnique) {
+          singleSetWidth = allCards[totalUnique].offsetLeft - allCards[0].offsetLeft;
+        }
+      }
+
+      function normalizeOffset(val) {
+        if (!singleSetWidth) return val;
+        let res = val % singleSetWidth;
+        if (res > 0) res -= singleSetWidth;
+        return res;
+      }
+
+      function setActiveDot(index) {
+        const normalizedIdx = ((index % totalUnique) + totalUnique) % totalUnique;
+        if (normalizedIdx === activeDotIndex) return;
+        activeDotIndex = normalizedIdx;
+        dotBtns.forEach((btn, i) => {
+          btn.classList.toggle('active', i === activeDotIndex);
+        });
+      }
+
+      function syncNearestCenterIndicator() {
+        if (!singleSetWidth) return;
+        const viewportCenter = viewport.clientWidth / 2;
+        let closestDist = Infinity;
+        let closestIdx = 0;
+
+        allCards.forEach(card => {
+          const cardCenter = offset + card.offsetLeft + card.offsetWidth / 2;
+          const dist = Math.abs(cardCenter - viewportCenter);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestIdx = Number(card.dataset.storyIndex || 0);
+          }
+        });
+        setActiveDot(closestIdx);
+      }
+
+      function clearCenteredHighlight() {
+        allCards.forEach(c => c.classList.remove('is-centered'));
+      }
+
+      function animateToCard(targetCard) {
+        if (!targetCard || !singleSetWidth) return;
+        clearCenteredHighlight();
+        targetCard.classList.add('is-centered');
+        setActiveDot(Number(targetCard.dataset.storyIndex || 0));
+
+        const viewportCenter = viewport.clientWidth / 2;
+        const targetCardCenter = targetCard.offsetLeft + targetCard.offsetWidth / 2;
+        const desiredOffset = viewportCenter - targetCardCenter;
+
+        let delta = (desiredOffset - offset) % singleSetWidth;
+        if (delta > singleSetWidth / 2) delta -= singleSetWidth;
+        if (delta < -singleSetWidth / 2) delta += singleSetWidth;
+
+        const startOffset = offset;
+        const endOffset = startOffset + delta;
+        const duration = 520;
+        const startTime = performance.now();
+        isTweening = true;
+
+        function stepTween(now) {
+          if (!isTweening) return;
+          const t = Math.min((now - startTime) / duration, 1);
+          const ease = 1 - Math.pow(1 - t, 3);
+          offset = normalizeOffset(startOffset + delta * ease);
+          track.style.transform = `translate3d(${offset}px, 0, 0)`;
+
+          if (t < 1) {
+            requestAnimationFrame(stepTween);
+          } else {
+            offset = normalizeOffset(endOffset);
+            track.style.transform = `translate3d(${offset}px, 0, 0)`;
+            isTweening = false;
+            centeredLockUntil = performance.now() + 1800;
+          }
+        }
+
+        requestAnimationFrame(stepTween);
+      }
+
+      function stepByDirection(dir) {
+        measureTrack();
+        const viewportCenter = viewport.clientWidth / 2;
+        let closestIdx = 0;
+        let closestDist = Infinity;
+
+        allCards.forEach((card, idx) => {
+          const cardCenter = offset + card.offsetLeft + card.offsetWidth / 2;
+          const dist = Math.abs(cardCenter - viewportCenter);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestIdx = idx;
+          }
+        });
+
+        let nextIdx = closestIdx + dir;
+        if (nextIdx < 0) nextIdx += totalUnique;
+        if (nextIdx >= allCards.length) nextIdx -= totalUnique;
+        animateToCard(allCards[nextIdx]);
+      }
+
+      function jumpToStoryIndex(storyIdx) {
+        measureTrack();
+        const viewportCenter = viewport.clientWidth / 2;
+        let bestCard = null;
+        let bestDist = Infinity;
+
+        allCards.forEach(card => {
+          if (Number(card.dataset.storyIndex) === storyIdx) {
+            const cardCenter = offset + card.offsetLeft + card.offsetWidth / 2;
+            const dist = Math.abs(cardCenter - viewportCenter);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestCard = card;
+            }
+          }
+        });
+        if (bestCard) animateToCard(bestCard);
+      }
+
+      allCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+          isCardHovered = true;
+          clearCenteredHighlight();
+        });
+        card.addEventListener('mouseleave', () => {
+          isCardHovered = false;
+        });
+        card.addEventListener('click', () => {
+          if (dragMovedDistance > 6) return;
+          animateToCard(card);
+        });
+      });
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        isDragging = true;
+        isTweening = false;
+        clearCenteredHighlight();
+        viewport.classList.add('is-dragging');
+        dragStartX = e.clientX;
+        dragStartOffset = offset;
+        dragMovedDistance = 0;
+        viewport.setPointerCapture(e.pointerId);
+      });
+
+      viewport.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        dragMovedDistance = Math.abs(dx);
+        offset = normalizeOffset(dragStartOffset + dx);
+        track.style.transform = `translate3d(${offset}px, 0, 0)`;
+        syncNearestCenterIndicator();
+      });
+
+      const stopDrag = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove('is-dragging');
+        if (viewport.hasPointerCapture(e.pointerId)) {
+          viewport.releasePointerCapture(e.pointerId);
+        }
+      };
+
+      viewport.addEventListener('pointerup', stopDrag);
+      viewport.addEventListener('pointercancel', stopDrag);
+
+      prevBtn?.addEventListener('click', () => stepByDirection(-1));
+      nextBtn?.addEventListener('click', () => stepByDirection(1));
+      dotBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          jumpToStoryIndex(Number(btn.dataset.dot));
+        });
+      });
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            isInView = entry.isIntersecting;
+          });
+        },
+        { threshold: 0.2 }
+      );
+      if (section) sectionObserver.observe(section);
+
+      window.addEventListener('resize', () => {
+        measureTrack();
+        offset = normalizeOffset(offset);
+        track.style.transform = `translate3d(${offset}px, 0, 0)`;
+      });
+
+      measureTrack();
+      if (singleSetWidth) {
+        const viewportCenter = viewport.clientWidth / 2;
+        const midCard = allCards[totalUnique + 1];
+        const midCardCenter = midCard.offsetLeft + midCard.offsetWidth / 2;
+        offset = normalizeOffset(viewportCenter - midCardCenter);
+        track.style.transform = `translate3d(${offset}px, 0, 0)`;
+        syncNearestCenterIndicator();
+      }
+
+      let lastTick = performance.now();
+      function tickMarquee(now) {
+        const dt = Math.min((now - lastTick) / 1000, 0.05);
+        lastTick = now;
+
+        if (!prefersReducedMotion && singleSetWidth > 0 && !document.hidden) {
+          const isLockedAfterClick = now < centeredLockUntil;
+          if (!isLockedAfterClick && centeredLockUntil !== 0) {
+            centeredLockUntil = 0;
+            clearCenteredHighlight();
+          }
+
+          const shouldCruise = isInView && !isCardHovered && !isDragging && !isTweening && !isLockedAfterClick;
+          const targetSpeed = shouldCruise ? BASE_SPEED : 0;
+
+          currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 7.5);
+
+          if (Math.abs(currentSpeed) > 0.05) {
+            offset = normalizeOffset(offset - currentSpeed * dt);
+            track.style.transform = `translate3d(${offset}px, 0, 0)`;
+            syncNearestCenterIndicator();
+          }
+        }
+
+        requestAnimationFrame(tickMarquee);
+      }
+
+      requestAnimationFrame(tickMarquee);
+    })();
+
+    // 5. Pricing Monthly / Annual Toggle
+    const monthlyBtn = document.getElementById('monthlyBtn');
+    const annualBtn = document.getElementById('annualBtn');
+    const priceAmounts = document.querySelectorAll('.price-amount');
+
+    monthlyBtn.addEventListener('click', () => {
+      monthlyBtn.classList.add('active');
+      annualBtn.classList.remove('active');
+      priceAmounts.forEach(el => el.textContent = el.dataset.monthly);
+    });
+
+    annualBtn.addEventListener('click', () => {
+      annualBtn.classList.add('active');
+      monthlyBtn.classList.remove('active');
+      priceAmounts.forEach(el => el.textContent = el.dataset.annual);
+    });
+
+    // 6. FAQ Accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-question');
+      btn.addEventListener('click', () => {
+        const wasOpen = item.classList.contains('open');
+        faqItems.forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // 7. Interactive Modal & Prompt Copy
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalPromptBox = document.getElementById('modalPromptBox');
+    const copyPromptBtn = document.getElementById('copyPromptBtn');
+
+    function openModal(title, body) {
+      modalTitle.textContent = title;
+      modalBody.textContent = body;
+      modalPromptBox.style.display = 'none';
+      copyPromptBtn.style.display = 'none';
+      modalBackdrop.classList.add('open');
+    }
+
+    function openPromptModal(title, prompt) {
+      modalTitle.textContent = `Prompt Preset · ${title}`;
+      modalBody.textContent = 'Ready to load into NOVA 2.0 Studio. Copy this prompt or launch directly:';
+      modalPromptBox.textContent = prompt;
+      modalPromptBox.style.display = 'block';
+      copyPromptBtn.style.display = 'inline-flex';
+      copyPromptBtn.textContent = 'Copy Prompt';
+      modalBackdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+    }
+
+    copyPromptBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(modalPromptBox.textContent);
+      copyPromptBtn.textContent = 'Copied ✓';
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
+```[cite: 7, 8]
